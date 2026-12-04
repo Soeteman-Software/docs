@@ -169,6 +169,28 @@ Set to `true` to turn caching off. Only use this when you troubleshoot.
 
 Set to `true` to stop validating pages. Only use this when you troubleshoot.
 
+### AllowUntrustedCertificates
+
+Whether SEOChecker accepts any server certificate on its own HTTPS requests: page validation, link
+checks and fetching the 404 page. The default is `true`, so sites on a self-signed or internal
+certificate keep working.
+
+Set it to `false` to validate certificates like any other HTTPS client. We recommend this for every
+site with a publicly trusted certificate:
+
+```json
+"SEOChecker": {
+  "AllowUntrustedCertificates": false
+}
+```
+
+Keep it `true` only when the site itself uses a certificate that the server running SEOChecker
+doesn't trust. Otherwise SEOChecker can't validate the site's own pages. While the setting is
+`true`, SEOChecker logs a warning at startup. The setting only affects SEOChecker's own requests,
+not the rest of your site.
+
+In the next major version the default changes to `false`.
+
 ### ShowDomainNameInDomainSettings
 
 Set to `true` to show the domain of each root node in the [domain settings](domain-settings.md).
