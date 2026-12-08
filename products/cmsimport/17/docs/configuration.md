@@ -4,7 +4,7 @@ CMSImport works with its default settings. To change them, add a `CmsImport` sec
 
 ## Default settings
 
-The example below shows all settings with their default values. Only add the settings you want to change.
+The example below shows all settings with their default values. Only add the settings you want to change: settings you leave out keep their default, also within a section such as `MediaConfig`.
 
 ```json title="appsettings.json"
 {
@@ -36,7 +36,8 @@ The example below shows all settings with their default values. Only add the set
       "FromAddress": "robot@cmsimport.com",
       "Subject": "Scheduled task executed",
       "ViewLocation": "scheduledtaskmail.cshtml"
-    }
+    },
+    "AllowUntrustedCertificates": false
   }
 }
 ```
@@ -69,6 +70,13 @@ Absolute URLs that start with one of these domains are imported too. The files m
 
 By default CMSImport uses the standard **File**, **Folder** and **Image** Media Types. To use your own, set
 their aliases in `MediaImportFileTypeAlias`, `MediaImportFolderTypeAlias` and `MediaImportImageTypeAlias`.
+
+## AllowUntrustedCertificates
+
+CMSImport calls the scheduler URL of your own site to run [scheduled imports](scheduling.md). By default that request
+validates the server certificate. If your site uses a self-signed or internal certificate, set this to `true` to
+accept any certificate. While it is `true`, CMSImport logs a warning at startup. The setting only affects this
+CMSImport request, not the rest of your site.
 
 ## IgnoredPropertyAliasses
 
